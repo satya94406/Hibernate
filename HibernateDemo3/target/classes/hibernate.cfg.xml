@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-configuration PUBLIC
+        "-//Hibernate/Hibernate Configuration DTD 3.0//EN"
+        "http://hibernate.sourceforge.net/hibernate-configuration-3.0.dtd">
+
+<hibernate-configuration>
+    <session-factory>
+
+        <!-- ✅ ORACLE JDBC CONNECTION DETAILS -->
+
+        <property name="hibernate.connection.driver_class">
+            oracle.jdbc.driver.OracleDriver
+        </property>
+
+        <property name="hibernate.connection.url">
+            jdbc:oracle:thin:@localhost:1521:XE
+        </property>
+
+        <!-- 🔴 WRITE USERNAME & PASSWORD HERE -->
+        <property name="hibernate.connection.username">system</property>
+        <property name="hibernate.connection.password">1974</property>
+
+        <!-- ✅ HIBERNATE DIALECT FOR ORACLE 10g -->
+        <property name="hibernate.dialect">
+            org.hibernate.dialect.Oracle10gDialect
+        </property>
+
+        <!-- Show SQL -->
+        <property name="hibernate.show_sql">true</property>
+        <property name="hibernate.format_sql">true</property>
+
+        <!-- Auto table creation -->
+        <property name="hibernate.hbm2ddl.auto">update</property>
+
+        <!-- Enable Validation -->
+        <property name="hibernate.validator.autoregister_listeners">true</property>
+
+        <!-- Entity Mapping -->
+        <mapping class="com.HibernateDemo3.Student"/>
+
+    </session-factory>
+</hibernate-configuration>
